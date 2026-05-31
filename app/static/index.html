@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video1NLU - 视频智能分析</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <header class="header">
+        <div class="header-content">
+            <h1>Video1NLU</h1>
+            <p class="subtitle">视频内容智能分析与关键信息提取系统</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="upload-section" id="uploadSection">
+            <div class="card">
+                <h2 class="card-title">上传视频</h2>
+
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="drop-zone-text">拖拽视频文件到此处，或点击选择</p>
+                    <p class="drop-zone-hint">支持 MP4 / AVI / MOV / MKV / WebM / FLV / WMV，最大 500MB</p>
+                    <input type="file" id="fileInput" accept=".mp4,.avi,.mov,.mkv,.webm,.flv,.wmv" hidden>
+                    <button class="btn btn-primary" id="selectBtn">选择视频文件</button>
+                </div>
+
+                <div class="file-info" id="fileInfo" hidden>
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                    <button class="btn btn-sm" id="changeFileBtn">更换</button>
+                </div>
+
+                <div class="options-section">
+                    <h3 class="options-title">分析选项</h3>
+                    <div class="option-row">
+                        <label class="toggle">
+                            <input type="checkbox" id="optTranscription" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">语音转文字</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="optKeyframes" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">关键帧提取</span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label class="toggle">
+                            <input type="checkbox" id="optObjectDetection" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">目标检测</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="optSceneDescription" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">场景理解</span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label class="toggle">
+                            <input type="checkbox" id="optSummary" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">智能摘要</span>
+                        </label>
+                        <div class="option-input-group">
+                            <label class="input-label">关键帧数</label>
+                            <input type="number" id="maxKeyframes" value="10" min="1" max="50" class="input-number">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-full" id="analyzeBtn" disabled>
+                    开始分析
+                </button>
+            </div>
+
+            <!-- 详细进度面板 -->
+            <div class="card progress-card" id="progressCard" hidden>
+                <h2 class="card-title">分析进度</h2>
+
+                <!-- 进度条 -->
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+
+                <!-- 阶段名称 + 百分比 -->
+                <div class="progress-header">
+                    <span class="progress-stage" id="progressStage">初始化</span>
+                    <span class="progress-pct" id="progressPct">0%</span>
+                </div>
+                <p class="progress-detail" id="progressDetail">等待中...</p>
+
+                <!-- 阶段步骤指示器 -->
+                <div class="stage-indicator" id="stageIndicator">
+                    <div class="stage-step" data-stage="0"><span class="step-dot"></span>初始化</div>
+                    <div class="stage-step" data-stage="1"><span class="step-dot"></span>视频信息</div>
+                    <div class="stage-step" data-stage="2"><span class="step-dot"></span>语音识别</div>
+                    <div class="stage-step" data-stage="3"><span class="step-dot"></span>关键帧</div>
+                    <div class="stage-step" data-stage="4"><span class="step-dot"></span>目标检测</div>
+                    <div class="stage-step" data-stage="5"><span class="step-dot"></span>场景分析</div>
+                    <div class="stage-step" data-stage="6"><span class="step-dot"></span>摘要</div>
+                    <div class="stage-step" data-stage="7"><span class="step-dot"></span>完成</div>
+                </div>
+
+                <!-- 当前帧信息 -->
+                <div class="frame-info" id="frameInfo" hidden>
+                    <div class="frame-info-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="16" rx="2"/>
+                            <path d="M2 8h20"/>
+                        </svg>
+                    </div>
+                    <span class="frame-info-text" id="frameInfoText">处理帧 0 / 0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-section" id="resultSection">
+            <div class="card">
+                <div class="result-header">
+                    <h2 class="card-title">分析结果</h2>
+                    <span class="status-badge waiting" id="statusBadge">等待分析</span>
+                </div>
+
+                <div class="tabs" id="tabs">
+                    <button class="tab active" data-tab="info">概览</button>
+                    <button class="tab" data-tab="transcription">语音文字</button>
+                    <button class="tab" data-tab="keyframes">关键帧</button>
+                    <button class="tab" data-tab="preview">实时预览</button>
+                    <button class="tab" data-tab="objects">目标检测</button>
+                    <button class="tab" data-tab="scenes">场景</button>
+                    <button class="tab" data-tab="summary">摘要</button>
+                </div>
+
+                <div class="tab-content active" id="tab-info">
+                    <div class="info-grid" id="infoGrid"></div>
+                </div>
+
+                <div class="tab-content" id="tab-transcription">
+                    <div id="transcriptionContent">
+                        <p class="placeholder-text">暂无语音识别结果</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-keyframes">
+                    <!-- 标注切换栏 -->
+                    <div class="annotate-toggle-bar" id="annotateBar" hidden>
+                        <label class="toggle toggle-annotate">
+                            <input type="checkbox" id="annotateToggle" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">显示检测标注框</span>
+                        </label>
+                        <span class="annotate-hint">在关键帧上绘制目标检测框、类别和置信度</span>
+                    </div>
+                    <div class="keyframes-grid" id="keyframesGrid">
+                        <p class="placeholder-text">暂无关键帧</p>
+                    </div>
+                </div>
+
+                <!-- 实时预览 -->
+                <div class="tab-content" id="tab-preview">
+                    <div class="preview-container" id="previewContainer">
+                        <div class="preview-player" id="previewPlayer">
+                            <img id="previewImg" src="" alt="视频预览">
+                            <div class="preview-placeholder" id="previewPlaceholder">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                <p>点击"开始预览"播放带实时检测标注的视频</p>
+                            </div>
+                        </div>
+                        <div class="preview-controls">
+                            <button class="btn btn-primary" id="previewStartBtn">开始预览</button>
+                            <button class="btn" id="previewStopBtn" disabled>停止</button>
+                            <div class="preview-options">
+                                <label class="preview-opt">
+                                    <span class="preview-opt-label">跳帧</span>
+                                    <select id="previewFrameSkip" class="preview-select">
+                                        <option value="0">逐帧</option>
+                                        <option value="1" selected>跳1帧</option>
+                                        <option value="2">跳2帧</option>
+                                        <option value="3">跳3帧</option>
+                                    </select>
+                                </label>
+                                <label class="preview-opt">
+                                    <span class="preview-opt-label">质量</span>
+                                    <select id="previewQuality" class="preview-select">
+                                        <option value="640">标清</option>
+                                        <option value="854" selected>高清</option>
+                                        <option value="1280">超清</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="preview-status" id="previewStatus">
+                                <span class="preview-status-dot" id="previewStatusDot"></span>
+                                <span id="previewStatusText">就绪</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-objects">
+                    <div class="objects-list" id="objectsList">
+                        <p class="placeholder-text">暂无目标检测结果</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-scenes">
+                    <div class="scenes-list" id="scenesList">
+                        <p class="placeholder-text">暂无场景分析结果</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-summary">
+                    <div id="summaryContent">
+                        <p class="placeholder-text">暂无内容摘要</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<footer class="footer">
+    <p>Video1NLU v1.0 | 基于多模态 AI 的视频智能分析</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

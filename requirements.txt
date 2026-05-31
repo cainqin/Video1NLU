@@ -1,0 +1,30 @@
+# Web Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Video & Audio Processing
+opencv-python-headless>=4.8.0
+moviepy>=1.0.3
+pydub>=0.25.1
+
+# Speech Recognition (use faster-whisper for easier installation)
+faster-whisper>=1.0.0
+
+# Computer Vision
+ultralytics>=8.0.0
+
+# Visual Understanding
+transformers>=4.36.0
+
+# Utilities
+numpy>=1.26.0
+Pillow>=10.1.0
+python-dotenv>=1.0.0
+aiofiles>=23.2.1
+filetype>=1.2.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# HTTP Client
+httpx>=0.25.0

@@ -1,0 +1,931 @@
+/* ========================================
+   Video1NLU - 页面样式
+   配色参考: AudioNLU_源码备份
+   主色: #1a73e8 (Google Blue)
+   ======================================== */
+
+/* ---------- 基础重置 ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ---------- 布局 ---------- */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- 头部 ---------- */
+.header {
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    color: white;
+    padding: 28px 0;
+    margin: 0 -20px 24px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+/* ---------- 主内容 ---------- */
+.main-content {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 24px;
+    flex: 1;
+    padding-bottom: 24px;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a73e8;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- 上传区域 ---------- */
+.drop-zone {
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fafafa;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: #1a73e8;
+    background: #f0f6ff;
+}
+
+.drop-zone-icon {
+    color: #1a73e8;
+    margin-bottom: 12px;
+}
+
+.drop-zone-text {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.drop-zone-hint {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 16px;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+    padding: 8px 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    color: #666;
+}
+
+.btn:hover {
+    background: #f5f5f5;
+}
+
+.btn-primary {
+    background: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+}
+
+.btn-primary:hover {
+    background: #1557b0;
+}
+
+.btn-primary:disabled {
+    background: #94b8e8;
+    border-color: #94b8e8;
+    cursor: not-allowed;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 16px;
+}
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+/* ---------- 文件信息 ---------- */
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.file-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-size {
+    font-size: 12px;
+    color: #888;
+}
+
+/* ---------- 选项 ---------- */
+.options-section {
+    margin-top: 20px;
+}
+
+.options-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.option-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.toggle input {
+    display: none;
+}
+
+.toggle-slider {
+    width: 36px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 10px;
+    position: relative;
+    transition: 0.25s;
+    flex-shrink: 0;
+}
+
+.toggle-slider::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: 0.25s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.toggle input:checked + .toggle-slider {
+    background: #1a73e8;
+}
+
+.toggle input:checked + .toggle-slider::after {
+    left: 18px;
+}
+
+.toggle-label {
+    font-size: 13px;
+    color: #555;
+}
+
+.option-input-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.input-label {
+    font-size: 12px;
+    color: #888;
+}
+
+.input-number {
+    width: 60px;
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.input-number:focus {
+    outline: none;
+    border-color: #1a73e8;
+}
+
+/* ---------- 进度 ---------- */
+.progress-card {
+    background: #f0f6ff;
+    border: 1px solid #d0e2ff;
+}
+
+.progress-bar-bg {
+    height: 8px;
+    background: #d0e2ff;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1a73e8, #1557b0);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+.progress-stage {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a73e8;
+}
+
+.progress-pct {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a73e8;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-detail {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 16px;
+}
+
+/* ---------- 结果区域 ---------- */
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.status-badge {
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    background: #f1f3f4;
+    color: #666;
+}
+
+.status-badge.waiting {
+    background: #f1f3f4;
+    color: #999;
+}
+
+.status-badge.processing {
+    background: #fff3cd;
+    color: #d39e00;
+}
+
+.status-badge.completed {
+    background: #d4edda;
+    color: #28a745;
+}
+
+.status-badge.failed {
+    background: #f8d7da;
+    color: #dc3545;
+}
+
+/* ---------- 标签页 ---------- */
+.tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.tab {
+    padding: 8px 16px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    color: #888;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+}
+
+.tab:hover {
+    color: #555;
+}
+
+.tab.active {
+    color: #1a73e8;
+    border-bottom-color: #1a73e8;
+    font-weight: 600;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ---------- 概览信息 ---------- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.info-item {
+    padding: 14px 16px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info-item .label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.info-item .value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a73e8;
+    margin-top: 4px;
+}
+
+/* ---------- 语音文字 ---------- */
+.transcript-segment {
+    padding: 14px 18px;
+    border-left: 3px solid #1a73e8;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 0 10px 10px 0;
+}
+
+.segment-time {
+    font-size: 11px;
+    color: #888;
+    font-family: monospace;
+    margin-bottom: 3px;
+}
+
+.segment-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* ---------- 关键帧 ---------- */
+.keyframes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.keyframe-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.keyframe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.keyframe-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    display: block;
+}
+
+.keyframe-card .caption {
+    padding: 8px 10px;
+    font-size: 11px;
+    color: #888;
+    background: #fafafa;
+    text-align: center;
+}
+
+.keyframe-card .img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    background: #111;
+}
+
+.keyframe-card .img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.25s ease;
+}
+
+.keyframe-card .annotate-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0,0,0,0.65);
+    color: #4ade80;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ---------- 详细进度面板 ---------- */
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.progress-detail {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 16px;
+}
+
+/* ---------- 阶段步骤指示器 ---------- */
+.stage-indicator {
+    display: flex;
+    gap: 0;
+    margin-bottom: 8px;
+    background: white;
+    border-radius: 8px;
+    padding: 10px 12px;
+    overflow-x: auto;
+}
+
+.stage-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: #999;
+    flex: 1;
+    min-width: 48px;
+    position: relative;
+    text-align: center;
+    transition: color 0.3s;
+}
+
+.step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    border: 2px solid #ccc;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.stage-step.active .step-dot {
+    background: #1a73e8;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26,115,232,0.2);
+}
+
+.stage-step.active {
+    color: #1a73e8;
+    font-weight: 600;
+}
+
+.stage-step.done .step-dot {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.stage-step.done {
+    color: #28a745;
+}
+
+/* ---------- 当前帧信息 ---------- */
+.frame-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 8px;
+    margin-top: 8px;
+    animation: pulse-in 0.3s ease;
+}
+
+.frame-info-icon {
+    color: #1a73e8;
+    display: flex;
+    align-items: center;
+}
+
+.frame-info-text {
+    font-size: 13px;
+    color: #555;
+    font-family: monospace;
+}
+
+@keyframes pulse-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 检测标注切换 ---------- */
+.annotate-toggle-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f0f6ff;
+    border: 1px solid #d0e2ff;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.toggle-annotate {
+    flex: 0 1 auto;
+}
+
+.annotate-hint {
+    font-size: 11px;
+    color: #888;
+}
+
+/* ---------- 占位 ---------- */
+.placeholder-text {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    padding: 32px 0;
+}
+
+/* ---------- 目标检测 ---------- */
+.object-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    background: #f0f6ff;
+    border: 1px solid #d0e2ff;
+    border-radius: 16px;
+    font-size: 13px;
+    color: #1a73e8;
+    margin: 0 6px 6px 0;
+    transition: all 0.2s;
+}
+
+.object-tag:hover {
+    background: #e6f0ff;
+}
+
+.object-tag .conf {
+    font-size: 11px;
+    color: #888;
+}
+
+/* ---------- 场景 ---------- */
+.scene-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.scene-item:last-child {
+    border-bottom: none;
+}
+
+.scene-time {
+    font-size: 12px;
+    font-family: monospace;
+    color: #888;
+    white-space: nowrap;
+    min-width: 60px;
+    padding-top: 2px;
+}
+
+.scene-desc {
+    font-size: 14px;
+    color: #333;
+}
+
+/* ---------- 摘要 ---------- */
+.summary-section {
+    margin-bottom: 20px;
+}
+
+.summary-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a73e8;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-text {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.topic-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #f0f6ff;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #1a73e8;
+    margin: 0 4px 4px 0;
+}
+
+.quote-block {
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-left: 3px solid #1a73e8;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 8px;
+    font-style: italic;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* ---------- 实时视频预览 ---------- */
+.preview-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.preview-player {
+    position: relative;
+    width: 100%;
+    background: #111;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-player img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.preview-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    gap: 12px;
+}
+
+.preview-placeholder svg {
+    opacity: 0.4;
+}
+
+.preview-placeholder p {
+    font-size: 14px;
+    color: #888;
+}
+
+/* ---------- 预览控制栏 ---------- */
+.preview-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    flex-wrap: wrap;
+}
+
+.preview-controls .btn {
+    padding: 6px 16px;
+    font-size: 13px;
+}
+
+.preview-options {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.preview-opt {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.preview-opt-label {
+    font-size: 12px;
+    color: #888;
+}
+
+.preview-select {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 12px;
+    background: white;
+    color: #555;
+    cursor: pointer;
+}
+
+.preview-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #888;
+    margin-left: 8px;
+    padding-left: 8px;
+    border-left: 1px solid #e0e0e0;
+}
+
+.preview-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+    transition: background 0.3s;
+}
+
+.preview-status-dot.active {
+    background: #28a745;
+    box-shadow: 0 0 4px rgba(40,167,69,0.5);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.preview-status-dot.error {
+    background: #dc3545;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.preview-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    font-size: 14px;
+    gap: 10px;
+}
+
+.preview-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-top-color: #1a73e8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 24px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    .upload-section {
+        order: 1;
+    }
+    .result-section {
+        order: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .option-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tabs {
+        gap: 0;
+    }
+    .tab {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    .preview-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .preview-options {
+        margin-left: 0;
+        justify-content: center;
+    }
+    .preview-status {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        justify-content: center;
+    }
+}
